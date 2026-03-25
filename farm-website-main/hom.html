@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroTrain International - Agriculture Training & Germany Placement</title>
+    <meta name="description" content="Professional agriculture training with guaranteed placement in Germany. Join 200+ graduates working in European farms.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #16a34a;
+            --dark-green: #15803d;
+            --light-green: #dcfce7;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-900: #111827;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--gray-700);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-green);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .logo-text h1 {
+            font-size: 1.25rem;
+            color: var(--gray-900);
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray-700);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-green);
+        }
+
+        .btn-primary {
+            background: var(--primary-green);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-green);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: white;
+            border-top: 1px solid var(--gray-100);
+            padding: 1.5rem;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 0.75rem 0;
+            color: var(--gray-700);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--primary-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 1.5rem 5rem;
+            background: linear-gradient(135deg, var(--light-green) 0%, white 100%);
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            animation: fadeInLeft 0.8s ease;
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--light-green);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            color: var(--dark-green);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--gray-900);
+        }
+
+        .text-green {
+            color: var(--primary-green);
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: var(--gray-600);
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding-top: 1rem;
+        }
+
+        .avatars {
+            display: flex;
+            margin-left: -0.5rem;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: -0.5rem;
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: fadeInRight 0.8s ease;
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .visual-card {
+            background: var(--primary-green);
+            border-radius: 16px;
+            padding: 2rem;
+            color: white;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .visual-image {
+            aspect-ratio: 16/9;
+            background: var(--dark-green);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cert-badge {
+            position: absolute;
+            bottom: -1.5rem;
+            right: -1.5rem;
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            max-width: 250px;
+        }
+
+        .cert-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--light-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-green);
+            flex-shrink: 0;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 4rem 1.5rem;
+            background: white;
+        }
+
+        .stats-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--light-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-green);
+            margin: 0 auto 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Programs Section */
+        .programs {
+            padding: 5rem 1.5rem;
+            background: var(--gray-50);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.125rem;
+            color: var(--gray-600);
+        }
+
+        .programs-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .program-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--light-green);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .program-card h3 {
+            font-size: 1.5rem;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+
+        .duration {
+            color: var(--primary-green);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .features {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .features li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .check-icon {
+            color: var(--primary-green);
+            font-weight: bold;
+        }
+
+        /* Process Section */
+        .process {
+            padding: 5rem 1.5rem;
+            background: white;
+        }
+
+        .process-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 64px;
+            height: 64px;
+            background: var(--primary-green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        .step h3 {
+            font-size: 1.125rem;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 5rem 1.5rem;
+            background: var(--gray-50);
+        }
+
+        .testimonials-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-avatar {
+            width: 64px;
+            height: 64px;
+            background: var(--light-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .stars {
+            color: #fbbf24;
+            margin-bottom: 1rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 5rem 1.5rem;
+            background: var(--primary-green);
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta p {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary-green);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.125rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 1.5rem;
+            background: white;
+        }
+
+        .contact-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            color: var(--primary-green);
+            flex-shrink: 0;
+        }
+
+        .contact-form {
+            background: var(--gray-50);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gray-900);
+            color: white;
+            padding: 3rem 1.5rem;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #9ca3af;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 2rem;
+            text-align: center;
+            color: #9ca3af;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .programs-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cert-badge {
+                position: static;
+                margin-top: 1rem;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">🌱</div>
+                <div class="logo-text">
+                    <h1>City Park Farm</h1>
+                    <p>International</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="#process">How It Works</a></li>
+                <li><a href="#testimonials">Success Stories</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="https://wa.me/+256 758 983748" class="btn-primary">More info</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#home">Home</a>
+            <a href="#programs">Programs</a>
+            <a href="#process">How It Works</a>
+            <a href="#testimonials">Success Stories</a>
+            <a href="#contact">Contact</a>
+            <a href="https://wa.me/+256 758 983748" class="btn-primary" style="text-align: center; margin-top: 1rem;">More info</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="badge">
+                    🌍 International Training Program
+                </div>
+                <h1>Transform Your Future in <span class="text-green">Agriculture</span></h1>
+                <p>Professional agriculture training with guaranteed placement opportunities in Germany. Join 200+ successful graduates working in European farms.</p>
+                <div class="hero-buttons">
+                    <a href="#apply" class="btn-primary">Start Your Journey →</a>
+                    <a href="#contact" class="btn-secondary">Book Consultation</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="avatars">
+                        <div class="avatar" style="background: #dcfce7;">👨‍🌾</div>
+                        <div class="avatar" style="background: #bbf7d0;">👩‍🌾</div>
+                        <div class="avatar" style="background: #86efac;">👨‍🌾</div>
+                    </div>
+                    <div>
+                        <p style="font-weight: 600; color: var(--gray-900);">500+ Active Students</p>
+                        <p style="font-size: 0.875rem; color: var(--gray-600);">Join our growing community</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="visual-card">
+                    <div class="visual-image">🌾</div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Real Farm Training</h3>
+                    <p style="color: rgba(255, 255, 255, 0.9);">Hands-on experience with modern agricultural techniques and equipment</p>
+                </div>
+                <div class="cert-badge">
+                    <div class="cert-icon">✓</div>
+                    <div>
+                        <p style="font-weight: bold; color: var(--gray-900);">Certified Program</p>
+                        <p style="font-size: 0.875rem; color: var(--gray-600);">Internationally recognized</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-icon">👥</div>
+                <div class="stat-number">500+</div>
+                <p style="color: var(--gray-600);">Students Trained</p>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">✈️</div>
+                <div class="stat-number">200+</div>
+                <p style="color: var(--gray-600);">Placed in Germany</p>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-number">95%</div>
+                <p style="color: var(--gray-600);">Success Rate</p>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">📚</div>
+                <div class="stat-number">15+</div>
+                <p style="color: var(--gray-600);">Years Experience</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="programs">
+        <div class="section-header">
+            <h2>Our Training Programs</h2>
+            <p>Choose the program that fits your goals. All programs include practical training and certification.</p>
+        </div>
+        <div class="programs-grid">
+            <div class="program-card">
+                <div class="program-icon">📖</div>
+                <h3>Agricultural Fundamentals</h3>
+                <p class="duration">6 Months</p>
+                <p style="color: var(--gray-600); margin-bottom: 1.5rem;">Master essential farming techniques, soil management, and sustainable practices.</p>
+                <ul class="features">
+                    <li><span class="check-icon">✓</span> Practical Training</li>
+                    <li><span class="check-icon">✓</span> Theory Classes</li>
+                    <li><span class="check-icon">✓</span> Farm Visits</li>
+                </ul>
+                <button class="btn-primary" style="width: 100%;">Learn More</button>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">🌱</div>
+                <h3>Advanced Crop Production</h3>
+                <p class="duration">8 Months</p>
+                <p style="color: var(--gray-600); margin-bottom: 1.5rem;">Specialized training in modern crop cultivation and greenhouse management.</p>
+                <ul class="features">
+                    <li><span class="check-icon">✓</span> Advanced Techniques</li>
+                    <li><span class="check-icon">✓</span> Technology Integration</li>
+                    <li><span class="check-icon">✓</span> Certification</li>
+                </ul>
+                <button class="btn-primary" style="width: 100%;">Learn More</button>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">🇩🇪</div>
+                <h3>Germany Placement Program</h3>
+                <p class="duration">12 Months</p>
+                <p style="color: var(--gray-600); margin-bottom: 1.5rem;">Complete training plus German language and placement support in Germany.</p>
+                <ul class="features">
+                    <li><span class="check-icon">✓</span> German Language</li>
+                    <li><span class="check-icon">✓</span> Visa Support</li>
+                    <li><span class="check-icon">✓</span> Job Placement</li>
+                </ul>
+                <button class="btn-primary" style="width: 100%;">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="process">
+        <div class="process-container">
+            <div class="section-header">
+                <h2>Your Path to Germany</h2>
+                <p>A clear, proven process from application to placement in just 5 steps.</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <h3>Apply Online</h3>
+                    <p>Submit your application through our easy online form</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <h3>Assessment</h3>
+                    <p>Complete evaluation and interview process</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <h3>Training Begins</h3>
+                    <p>Start your comprehensive agriculture training</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">04</div>
+                    <h3>Language Prep</h3>
+                    <p>Learn German language and culture</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">05</div>
+                    <h3>Germany Placement</h3>
+                    <p>Secure job placement and begin your career</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="section-header">
+            <h2>Success Stories</h2>
+            <p>Hear from graduates who are now thriving in Germany.</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">🌾</div>
+                    <div>
+                        <h4 style="color: var(--gray-900); font-weight: 600;">Sarah Nakato</h4>
+                        <p style="font-size: 0.875rem; color: var(--gray-600);">Now in Bavaria, Germany</p>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p style="color: var(--gray-700); font-style: italic;">"The training prepared me perfectly for working in Germany. I now manage a modern greenhouse facility."</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">🚜</div>
+                    <div>
+                        <h4 style="color: var(--gray-900); font-weight: 600;">John Okello</h4>
+                        <p style="font-size: 0.875rem; color: var(--gray-600);">Now in Baden-Württemberg</p>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p style="color: var(--
